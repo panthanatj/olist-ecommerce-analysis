@@ -1,0 +1,5 @@
+## Analysis rules
+- Use only orders with status 'delivered' for revenue and delivery analysis.
+- Revenue = sum of price from order_items. Freight is reported separately.
+- Currency: Brazilian reais (BRL).
+- Delivery-time analysis also excludes orders with no delivery date.
