@@ -1,0 +1,8 @@
+orders: converted 5 date columns to datetime
+orders: 8 delivered orders have no delivery date (kept, exclude from delivery analysis)
+order_items: converted shipping_limit_date to datetime
+order_reviews: 99224 -> 98673 rows (kept latest review per order)
+products: renamed 2 misspelled columns; labeled 610 missing categories as 'unknown'
+translation: added 3 rows (2 missing categories + 'unknown')
+geolocation: 1000163 -> 738332 rows (removed exact duplicates)
+customers, sellers, order_payments: no changes needed
