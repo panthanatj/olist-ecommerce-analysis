@@ -26,3 +26,7 @@
 - Within on-time orders, high freight (20%+ of price) scores 4.27 vs 4.32 for low freight; within late orders, 2.54 vs 2.59. The gap is about 0.05 in both groups.
 - Late delivery has a far larger link to review scores (gap of about 1.7 points) than freight cost.
 - Association only, not proof of cause.
+
+## Python findings
+- Late vs on-time review scores: 2.57 vs 4.29 (difference 1.73 stars). 46.2% of late orders get 1 star vs 6.6% of on-time orders. Mann-Whitney U p < 0.001; a random on-time order scores higher than a random late one 77.7% of the time.
+- All 9 Northeast states have late rates above 10%. RJ (13.5%) and ES (12.2%) are also high. SP is low at 5.9%, which pulls the national average (8.1%) down.
