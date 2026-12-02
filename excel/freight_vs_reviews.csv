@@ -1,0 +1,11 @@
+freight_share_of_price,delivery,orders,avg_review_score
+1. under 10%,late,1234,2.59
+1. under 10%,on time,13900,4.35
+2. 10-20%,late,2135,2.6
+2. 10-20%,on time,25362,4.31
+3. 20-30%,late,1524,2.6
+3. 20-30%,on time,18001,4.29
+4. 30-50%,late,1505,2.52
+4. 30-50%,on time,16981,4.26
+5. 50% or more,late,1263,2.5
+5. 50% or more,on time,13919,4.25
