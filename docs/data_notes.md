@@ -14,3 +14,9 @@
 - Highest late rates: AL 23.9%, MA 19.7%, PI 16.0%, CE 15.3%, SE 15.2% (states with 100+ orders). Northeast states are the weak spot.
 - Late orders average a review score of 2.57 vs 4.29 for on-time orders (gap of 1.72 points).
 - Late rate and delivery time differ: AM is slowest (26.4 days) but only 4.1% late; SP is fastest (8.8 days).
+
+## Findings: Repeat customers (question 3)
+- 93,358 unique customers with delivered orders; 2,801 (3.0%) ordered more than once.
+- Repeat customers generate 5.5% of revenue (about 260 BRL each vs about 138 BRL for one-time customers).
+- 92% of repeat customers ordered exactly twice; the maximum is 15 orders from one customer.
+- Caveat: about two years of data, so lifetime repeat behavior is unknown.
