@@ -30,3 +30,10 @@
 ## Python findings
 - Late vs on-time review scores: 2.57 vs 4.29 (difference 1.73 stars). 46.2% of late orders get 1 star vs 6.6% of on-time orders. Mann-Whitney U p < 0.001; a random on-time order scores higher than a random late one 77.7% of the time.
 - All 9 Northeast states have late rates above 10%. RJ (13.5%) and ES (12.2%) are also high. SP is low at 5.9%, which pulls the national average (8.1%) down.
+
+## Customer segments (RFM-style, rule-based)
+- Standard quintile RFM does not work here: 97% of customers ordered once, so frequency barely varies. Used rules instead: repeat = 2+ orders; recent = last purchase within 180 days of the end of the data; big spender = top 25% of one-time customers (149.9 BRL or more). The 180 days and top 25% are my own choices.
+- Lapsed big spenders: 13,622 customers (14.6%), 34.8% of revenue, about 337 BRL each. Recent big spenders: 9,598 customers, 24.8% of revenue.
+- Lapsed one-time: 40,064 customers (42.9%) but only 20.6% of revenue (about 68 BRL each).
+- Repeat customers average 260 BRL in total, less than a one-time big spender.
+- "Lapsed" only means no purchase in the last 180 days of a two-year dataset, so it does not prove the customer is lost.
