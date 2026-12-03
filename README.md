@@ -1,6 +1,6 @@
 # Olist E-commerce Analysis
 
-I analyzed 96,478 delivered orders from Olist, a Brazilian online marketplace, using SQL, Python and Excel.
+I analyzed 96,478 delivered orders from Olist, a Brazilian online marketplace, using SQL, Python, Excel and Power BI.
 
 ## Business problem
 Olist is a Brazilian online marketplace. Management wants to know where revenue comes from, how delivery performance affects customer satisfaction, and whether customers come back.
@@ -10,6 +10,13 @@ Olist is a Brazilian online marketplace. Management wants to know where revenue 
 2. How often are deliveries late, and do late deliveries lower review scores?
 3. What share of customers order more than once?
 4. Does higher freight cost hurt review scores?
+
+## Dashboard
+I built a Power BI dashboard so anyone can look at the numbers by state. Page 1 is an overview: total revenue, orders, average order value, late delivery rate, the monthly revenue trend and the top 10 categories, with a state filter. To check it, I filtered to São Paulo and Rio de Janeiro and compared the cards with my SQL results. For São Paulo it shows 5,067,633.16 BRL from 40,501 orders, and for Rio de Janeiro 1,759,651.13 BRL from 12,350 orders. Both match.
+
+![Dashboard overview](docs/charts/dashboard_overview.png)
+
+The file is `dashboards/olist_dashboard.pbix` (open it with Power BI Desktop). Page 2, on delivery and reviews, is next.
 
 ## What I found
 This covers delivered orders from September 2016 to August 2018. It shows what goes together in the data, not what causes what.
@@ -44,18 +51,19 @@ This covers delivered orders from September 2016 to August 2018. It shows what g
 5. **Analyzed in SQL.** Joins, CTEs and window functions, with one file per question.
 6. **Summarized in Excel.** A KPI sheet, a pivot table and charts.
 7. **Explored in Python.** A notebook with charts, a significance test for the review gap, and customer segments.
-8. **Next:** a Power BI dashboard.
+8. **Built a dashboard in Power BI.** Two tables from the clean database, a one-to-many relationship, and DAX measures for revenue, orders, average order value and late delivery rate. I tested the filters against my SQL numbers.
+9. **Next:** page 2 of the dashboard (delivery and reviews).
 
 ## Tools
-SQL (SQLite), Python (pandas, seaborn, scipy), Excel, Power BI (in progress)
+SQL (SQLite), Python (pandas, seaborn, scipy), Excel, Power BI (DAX)
 
 ## Project structure
 ```
-python/      profiling, cleaning, loading and export scripts (01 to 06) and the analysis notebook (07)
+python/      profiling, cleaning, loading and export scripts (01 to 06, 08) and the analysis notebook (07)
 sql/         analysis queries, one file per question
 excel/       summary tables and olist_summary.xlsx
+dashboards/  Power BI dashboard (olist_dashboard.pbix)
 docs/        data notes, cleaning log and charts
-dashboards/  Power BI dashboard (coming soon)
 ```
 
 ## How to reproduce
@@ -64,12 +72,16 @@ dashboards/  Power BI dashboard (coming soon)
 3. Run the scripts `01` to `06` in `python/` in numeric order
 4. Open `data/olist_clean.db` and run the files in `sql/`
 5. Open `python/07_analysis.ipynb` and run all cells
+6. Run `python/08_export_for_powerbi.py` to rebuild the dashboard tables
 
-The data files are not included in this repo.
+The raw data files are not included in this repo. The Power BI file contains an order-level extract built from them.
+
+## Data source
+Olist Brazilian E-Commerce Public Dataset, published on Kaggle.
 
 ## Key documents
 - `docs/data_notes.md`: data issues, decisions and findings
 - `docs/cleaning_log.txt`: what was changed and why
 
 ## Status
-Ask, Prepare, Clean, SQL analysis, Excel and Python are done. The Power BI dashboard is next.
+Ask, Prepare, Clean, SQL analysis, Excel and Python are done. Page 1 of the Power BI dashboard is done, and page 2 is next.
