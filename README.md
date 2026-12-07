@@ -12,11 +12,21 @@ Olist is a Brazilian online marketplace. Management wants to know where revenue 
 4. Does higher freight cost hurt review scores?
 
 ## Dashboard
-I built a Power BI dashboard so anyone can look at the numbers by state. Page 1 is an overview: total revenue, orders, average order value, late delivery rate, the monthly revenue trend and the top 10 categories, with a state filter. To check it, I filtered to São Paulo and Rio de Janeiro and compared the cards with my SQL results. For São Paulo it shows 5,067,633.16 BRL from 40,501 orders, and for Rio de Janeiro 1,759,651.13 BRL from 12,350 orders. Both match.
+I built a three-page Power BI dashboard so anyone can look at the numbers by state. To check it, I filtered to São Paulo and Rio de Janeiro and compared the cards with my SQL results. For São Paulo it shows 5,067,633.16 BRL from 40,501 orders, and for Rio de Janeiro 1,759,651.13 BRL from 12,350 orders. Both match.
+
+**Overview:** total revenue, orders, average order value and late delivery rate, plus the monthly revenue trend and the top 10 categories.
 
 ![Dashboard overview](docs/charts/dashboard_overview.png)
 
-The file is `dashboards/olist_dashboard.pbix` (open it with Power BI Desktop). Page 2, on delivery and reviews, is next.
+**Delivery and reviews:** late delivery rate for each state, and the average review score for late and on-time orders (2.57 vs 4.29).
+
+![Dashboard delivery and reviews](docs/charts/dashboard_delivery.png)
+
+**Freight and reviews:** review scores for five freight groups, split into late and on-time orders. Scores drop only about 0.1 stars as freight rises, while lateness costs about 1.7 stars.
+
+![Dashboard freight and reviews](docs/charts/dashboard_freight.png)
+
+The file is `dashboards/olist_dashboard.pbix` (open it with Power BI Desktop).
 
 ## What I found
 This covers delivered orders from September 2016 to August 2018. It shows what goes together in the data, not what causes what.
@@ -51,8 +61,7 @@ This covers delivered orders from September 2016 to August 2018. It shows what g
 5. **Analyzed in SQL.** Joins, CTEs and window functions, with one file per question.
 6. **Summarized in Excel.** A KPI sheet, a pivot table and charts.
 7. **Explored in Python.** A notebook with charts, a significance test for the review gap, and customer segments.
-8. **Built a dashboard in Power BI.** Two tables from the clean database, a one-to-many relationship, and DAX measures for revenue, orders, average order value and late delivery rate. I tested the filters against my SQL numbers.
-9. **Next:** page 2 of the dashboard (delivery and reviews).
+8. **Built a dashboard in Power BI.** Two tables from the clean database, a one-to-many relationship, DAX measures for revenue, orders, average order value and late delivery rate, and three pages. I tested the filters against my SQL numbers.
 
 ## Tools
 SQL (SQLite), Python (pandas, seaborn, scipy), Excel, Power BI (DAX)
@@ -65,7 +74,6 @@ excel/       summary tables and olist_summary.xlsx
 dashboards/  Power BI dashboard (olist_dashboard.pbix)
 docs/        data notes, cleaning log and charts
 ```
-
 ## How to reproduce
 1. Download "Brazilian E-Commerce Public Dataset by Olist" from Kaggle
 2. Put the 9 CSV files in `data/raw/`
@@ -84,4 +92,4 @@ Olist Brazilian E-Commerce Public Dataset, published on Kaggle.
 - `docs/cleaning_log.txt`: what was changed and why
 
 ## Status
-Ask, Prepare, Clean, SQL analysis, Excel and Python are done. Page 1 of the Power BI dashboard is done, and page 2 is next.
+Ask, Prepare, Clean, SQL analysis, Excel, Python and the Power BI dashboard are done.
